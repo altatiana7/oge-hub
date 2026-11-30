@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>OGE Speaking Task 2 — Bigger Review Questions</title>
+<style>
+  :root{
+    --ink:#132033;
+    --muted:#657287;
+    --line:#d9e2ee;
+    --bg1:#edf7fb;
+    --bg2:#f7f4fb;
+    --panel:#ffffff;
+    --accent:#128ca2;
+    --accent2:#88b8ce;
+    --deep:#173043;
+    --card1:#9fcad9;
+    --card2:#7faec8;
+    --card3:#7790c0;
+    --timer:#eef1f5;
+    --timer-fill:#cfd6df;
+    --shadow:0 18px 46px rgba(15,23,42,.13);
+    --soft:0 8px 22px rgba(15,23,42,.07);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:linear-gradient(135deg,var(--bg1),#fff 52%,var(--bg2));}
+  body{overflow:auto}
+  button,select{font:inherit}
+  .app{min-height:100vh;display:grid;grid-template-columns:218px minmax(0,1fr);}
+  .sidebar{height:100vh;position:sticky;top:0;overflow:auto;padding:12px 10px;border-right:1px solid var(--line);background:rgba(255,255,255,.9);backdrop-filter:blur(12px);}
+  .brand{padding:7px 7px 10px;margin-bottom:10px;border-bottom:1px solid var(--line);}
+  .brand .kicker{font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:var(--accent);font-weight:950;margin-bottom:4px;}
+  .brand h1{margin:0;font-size:22px;line-height:1;font-weight:950;letter-spacing:-.04em;}
+  .brand p{margin:6px 0 0;color:var(--muted);font-size:11.5px;line-height:1.35;font-weight:760;}
+  .topicList{display:flex;flex-direction:column;gap:6px;}
+  .topicBtn{width:100%;text-align:left;border:1px solid var(--line);background:#fff;color:#182235;border-radius:12px;padding:7px 9px;cursor:pointer;font-weight:900;font-size:12px;line-height:1.06;box-shadow:0 4px 12px rgba(15,23,42,.04);transition:.15s ease;}
+  .topicBtn small{display:block;margin-bottom:2px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:950;}
+  .topicBtn:hover{transform:translateY(-1px);border-color:#9fc5d5;}
+  .topicBtn.active{background:linear-gradient(135deg,#173043,#245466);border-color:#173043;color:#fff;box-shadow:0 9px 18px rgba(23,48,67,.18);}
+  .topicBtn.active small{color:#bfe9f3;}
+  .sideTools{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);display:grid;gap:7px;}
+  .miniBtn{border:1px solid var(--line);background:#fff;border-radius:11px;padding:7px 8px;font-size:11px;font-weight:900;cursor:pointer;color:#1b2637;}
+  .miniBtn:hover{border-color:#9fc5d5;}
+  .main{min-width:0;padding:9px clamp(10px,1.6vw,20px) 8px;}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px;}
+  .title h2{margin:0;font-size:20px;line-height:1;font-weight:950;letter-spacing:-.04em;}
+  .title p{margin:2px 0 0;color:var(--muted);font-size:11px;font-weight:760;}
+  .rightBtns{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end;}
+  .pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 10px;font-size:11.5px;font-weight:900;cursor:pointer;box-shadow:0 4px 12px rgba(15,23,42,.04);}
+  .pill.dark{background:#111827;color:#fff;border-color:#111827;}
+  .pill.primary{background:linear-gradient(135deg,#1e9ab1,#11748a);border-color:#11748a;color:#fff;}
+  .stage{min-width:0;max-width:1060px;margin:0 auto;}
+  .cardWrap{perspective:1400px;}
+  .examCard{position:relative;height:min(468px,calc(100vh - 124px));min-height:350px;border-radius:24px;transform-style:preserve-3d;transition:transform .52s cubic-bezier(.2,.8,.2,1);box-shadow:var(--shadow);}
+  .examCard.flipped{transform:rotateY(180deg);}
+  .face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid rgba(255,255,255,.62);border-radius:24px;overflow:hidden;}
+  .front{background:radial-gradient(circle at 18% 0%,rgba(255,255,255,.42),transparent 28%),linear-gradient(135deg,var(--card1) 0%,var(--card2) 54%,var(--card3) 100%);color:#fff;display:flex;flex-direction:column;}
+  .back{transform:rotateY(180deg);background:#fff;color:var(--ink);display:flex;flex-direction:column;}
+  .timerTop{height:14px;background:var(--timer);border-bottom:1px solid rgba(190,199,210,.75);}
+  .timerFill{height:100%;width:100%;background:var(--timer-fill);transition:width .18s linear;}
+  .frontInner{flex:1;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:16px clamp(20px,2.5vw,32px) 14px;}
+  .frontHead{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;}
+  .taskTag{font-size:11.5px;text-transform:uppercase;letter-spacing:.18em;font-weight:950;opacity:.94;}
+  .modeLine{display:inline-block;margin-top:6px;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;padding:5px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.38);background:rgba(255,255,255,.14);}
+  .questionCounter{font-size:12px;font-weight:950;background:rgba(255,255,255,.20);border:1px solid rgba(255,255,255,.36);padding:6px 10px;border-radius:999px;white-space:nowrap;}
+  .frontText{display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 4px;}
+  .frontText h3{font-family:Georgia,"Times New Roman",serif;margin:0 auto;max-width:900px;font-size:clamp(21px,2.45vw,31px);line-height:1.14;font-weight:800;text-shadow:0 2px 0 rgba(0,0,0,.07);}
+  .topicName{display:block;text-transform:uppercase;letter-spacing:.08em;font-family:Georgia,"Times New Roman",serif;font-size:clamp(23px,2.7vw,33px);line-height:1.04;margin:0 0 10px;font-weight:900;}
+  .hint{display:block;margin-top:14px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(19px,2.2vw,28px);line-height:1.16;font-weight:800;}
+  .frontBottom{display:flex;align-items:center;justify-content:space-between;gap:16px;}
+  .speaker{width:60px;height:60px;border-radius:50%;border:1px solid rgba(255,255,255,.46);background:rgba(255,255,255,.18);display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.35);}
+  .speaker svg{width:31px;height:31px;fill:#fff;filter:drop-shadow(0 2px 2px rgba(0,0,0,.12));}
+  .timerBadge{font-size:34px;line-height:1;font-weight:950;letter-spacing:-.06em;min-width:104px;text-align:right;text-shadow:0 2px 0 rgba(0,0,0,.07);}
+  .timerBadge span{font-size:17px;letter-spacing:0;margin-left:2px;opacity:.88;}
+  .backHead{padding:6px 12px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;}
+  .backHead h3{margin:0;font-size:14.5px;font-weight:950;letter-spacing:-.03em;}
+  .backHead p{margin:1px 0 0;color:var(--muted);font-size:9.8px;font-weight:760;}
+  .questionList{flex:1;min-height:0;padding:5px 0 6px;display:flex;flex-direction:column;gap:4px;overflow:hidden;background:#fff;}
+  .qRow{border:1px solid var(--line);border-radius:0;background:#f8fafc;padding:5px 9px;display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:39px;}
+  .qNum{height:23px;width:23px;border-radius:50%;display:grid;place-items:center;background:#e3f5f8;color:#116d80;font-weight:950;font-size:11px;}
+  .qText{font-size:12.7px;line-height:1.14;font-weight:850;color:#172033;align-self:center;}
+  .answerBtn{border:1px solid #cbd7e6;background:#fff;border-radius:999px;padding:5px 10px;font-size:10.5px;font-weight:900;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(15,23,42,.04);}
+  .answerBox{grid-column:2 / 4;display:none;margin:3px 0 0;border-radius:12px;background:#fff;border:1px solid #dce6f2;padding:7px 10px;font-size:12.7px;line-height:1.22;color:#1f2a3d;font-weight:720;box-shadow:inset 0 1px 0 rgba(15,23,42,.03);}
+  .qRow.open{align-items:start;}
+  .qRow.open .answerBox{display:block;}
+  .qRow.open .answerBtn{background:#152033;color:#fff;border-color:#152033;}
+  .back.answerMode .questionList{display:none;}
+  .answerView{display:none;flex:1;min-height:0;padding:18px 24px 20px;background:linear-gradient(135deg,#f8fbff 0%,#ffffff 55%,#eef8fb 100%);}
+  .back.answerMode .answerView{display:flex;flex-direction:column;}
+  .answerViewTop{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;border-bottom:1px solid #dbe6f2;padding-bottom:12px;}
+  .answerViewTitle{min-width:0;}
+  .answerViewTitle .smallLabel{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#118296;font-weight:950;margin-bottom:4px;}
+  .answerQuestion{font-size:clamp(19px,2vw,27px);line-height:1.15;font-weight:950;color:#132033;}
+  .bigAnswer{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px 24px 4px;font-size:clamp(29px,3.35vw,46px);line-height:1.17;font-weight:950;color:#142135;letter-spacing:-.025em;}
+  .bigAnswer.long{font-size:clamp(25px,3vw,38px);line-height:1.14;}
+  .bigAnswer.xlong{font-size:clamp(22px,2.6vw,33px);line-height:1.12;}
+  .answerHint{font-size:13px;color:#647287;font-weight:800;text-align:center;margin-top:3px;}
+  .controlPanel{margin-top:6px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.82);box-shadow:var(--soft);padding:6px 9px;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;}
+  .qNav{display:flex;gap:5px;align-items:center;flex-wrap:wrap;}
+  .numBtn{width:32px;height:29px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:950;cursor:pointer;font-size:12px;}
+  .numBtn.active{background:#152033;color:#fff;border-color:#152033;}
+  .controls{display:flex;gap:5px;justify-content:flex-end;flex-wrap:wrap;}
+  .status{margin-top:4px;color:var(--muted);font-size:10.5px;font-weight:800;}
+  .voicePanel{display:none;position:fixed;inset:auto 18px 18px auto;width:min(470px,calc(100vw - 36px));background:#fff;border:1px solid var(--line);border-radius:22px;padding:15px;box-shadow:0 24px 64px rgba(15,23,42,.24);z-index:10;}
+  .voicePanel.open{display:block;}
+  .voicePanel h3{margin:0 0 8px;font-size:16px;font-weight:950;}
+  .voicePanel p{margin:6px 0;color:var(--muted);font-size:12px;font-weight:750;line-height:1.35;}
+  .voiceSelect{width:100%;border:1px solid var(--line);border-radius:14px;padding:10px;margin-top:8px;font-weight:800;background:#fff;}
+  .modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.38);z-index:20;padding:22px;align-items:center;justify-content:center;}
+  .modal.open{display:flex;}
+  .modalBox{max-width:760px;width:100%;max-height:88vh;overflow:auto;background:#fff;border-radius:26px;padding:20px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(15,23,42,.28);}
+  .modalBox h3{margin:0 0 10px;font-size:21px;font-weight:950;}
+  .modalBox p,.modalBox li{font-size:14px;line-height:1.45;color:#29364a;font-weight:650;}
+  .modalBox ul{margin:10px 0 0;padding-left:20px;}
+  .closeLine{display:flex;justify-content:flex-end;margin-top:14px;}
+
+  @media(max-height:620px){
+    .sidebar{padding-top:8px;padding-bottom:8px;}
+    .brand{padding-bottom:7px;margin-bottom:7px;}
+    .brand p{display:none;}
+    .sideTools{margin-top:7px;padding-top:7px;}
+    .examCard{height:calc(100vh - 112px);min-height:320px;}
+    .frontInner{padding:12px 24px 10px;}
+    .frontBottom{gap:10px;}
+    .timerTop{height:10px;}
+    .controlPanel{margin-top:5px;padding:5px 8px;}
+    .status{display:none;}
+    .questionList{gap:3px;padding:5px 8px 6px;}
+    .qRow{padding:4px 6px;border-radius:10px;min-height:35px;}
+    .answerBox{font-size:11.6px;line-height:1.15;padding:5px 7px;margin-top:2px;}
+    .answerView{padding:12px 18px 14px;}
+    .answerViewTop{padding-bottom:8px;}
+    .answerQuestion{font-size:clamp(16px,1.6vw,22px);}
+    .bigAnswer{font-size:clamp(25px,3vw,38px);padding:10px 18px 2px;}
+    .bigAnswer.long{font-size:clamp(22px,2.6vw,33px);}
+    .bigAnswer.xlong{font-size:clamp(20px,2.25vw,29px);}
+    .answerHint{display:none;}
+  }
+  @media(max-width:900px){
+    .app{grid-template-columns:1fr;}
+    .sidebar{position:relative;height:auto;max-height:none;border-right:0;border-bottom:1px solid var(--line);}
+    .topicList{display:grid;grid-template-columns:repeat(3,1fr);}
+    .examCard{height:520px;}
+  }
+  @media(max-width:680px){
+    .main{padding:10px;}
+    .topbar,.controlPanel{display:grid;grid-template-columns:1fr;}
+    .rightBtns,.controls{justify-content:flex-start;}
+    .topicList{grid-template-columns:repeat(2,1fr);}
+    .examCard{height:560px;}
+    .frontInner{padding:18px;}
+    .qRow{grid-template-columns:25px 1fr;}
+    .answerBtn{grid-column:2;justify-self:start;}
+    .answerBox{grid-column:1 / 3;}
+  }
+
+
+  /* final compact review: questions stay neat, answer fills the card */
+  .backHead{padding:9px 14px 8px;gap:10px;min-height:auto;}
+  .backHead h3{font-size:18px;line-height:1.05;letter-spacing:-.025em;}
+  .backHead p{font-size:10.5px;line-height:1.15;margin-top:3px;}
+  .questionList{padding:8px 12px 10px;gap:6px;max-width:900px;width:100%;margin:0 auto;}
+  .qRow{grid-template-columns:32px minmax(0,1fr) auto;min-height:50px;padding:7px 11px;border-radius:13px;gap:10px;}
+  .qNum{width:25px;height:25px;font-size:12px;}
+  .qText{font-size:16.8px;line-height:1.15;font-weight:900;max-width:760px;}
+  .answerBtn{font-size:12px;padding:6px 12px;}
+  .answerBox{display:none !important;}
+  .answerView{cursor:pointer;padding:10px 18px 12px;background:linear-gradient(135deg,#f7fbff 0%,#fff 52%,#eef8fb 100%);}
+  .answerViewTop{padding-bottom:7px;align-items:center;}
+  .answerViewTitle .smallLabel{font-size:11.5px;margin-bottom:3px;letter-spacing:.12em;}
+  .answerQuestion{font-size:clamp(15px,1.35vw,20px);line-height:1.1;font-weight:900;color:#314056;}
+  .bigAnswer{padding:8px 28px 4px;font-size:clamp(42px,4.7vw,62px);line-height:1.08;font-weight:950;letter-spacing:-.04em;}
+  .bigAnswer.long{font-size:clamp(37px,4.15vw,54px);line-height:1.08;}
+  .bigAnswer.xlong{font-size:clamp(32px,3.55vw,47px);line-height:1.07;}
+  .answerHint{display:none;}
+  #answerView::after{content:'Нажмите на ответ, чтобы вернуться к вопросам';font-size:12px;color:#6b7688;font-weight:800;text-align:center;margin-top:4px;}
+  @media(max-height:620px){
+    .backHead{padding:6px 12px 5px;}
+    .backHead h3{font-size:16px;}
+    .questionList{padding:5px 9px 7px;gap:4px;}
+    .qRow{min-height:42px;padding:5px 8px;border-radius:11px;}
+    .qText{font-size:14.3px;line-height:1.08;max-width:680px;}
+    .answerBtn{font-size:10.8px;padding:4px 9px;}
+    .answerView{padding:7px 14px 8px;}
+    .answerViewTop{padding-bottom:5px;}
+    .answerQuestion{font-size:clamp(13px,1.15vw,17px);}
+    .bigAnswer{font-size:clamp(35px,4vw,52px);padding:6px 20px 2px;}
+    .bigAnswer.long{font-size:clamp(31px,3.55vw,46px);}
+    .bigAnswer.xlong{font-size:clamp(27px,3vw,39px);}
+    #answerView::after{font-size:10.5px;}
+  }
+
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="kicker">OGE speaking</div>
+      <h1>Task 2</h1>
+      <p>Telephone survey. Six questions. 40 seconds for each answer.</p>
+    </div>
+    <div class="topicList" id="topicList"></div>
+    <div class="sideTools">
+      <button class="miniBtn" id="methodBtn">Методика</button>
+      <button class="miniBtn" id="voiceBtn">Голос</button>
+      <button class="miniBtn" id="resetBtn">Сброс</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div class="title">
+        <h2>Speaking Task 2</h2>
+        <p id="topicSub">Choose a topic and start the survey.</p>
+      </div>
+      <div class="rightBtns">
+        <button class="pill" id="reviewBtn">Показать 6 вопросов</button>
+        <button class="pill dark" id="fullscreenBtn">Во весь экран</button>
+      </div>
+    </div>
+
+    <section class="stage">
+      <div class="cardWrap">
+        <div class="examCard" id="examCard">
+          <div class="face front">
+            <div class="timerTop"><div class="timerFill" id="timerFill"></div></div>
+            <div class="frontInner">
+              <div class="frontHead">
+                <div>
+                  <div class="taskTag">Task 2</div>
+                  <div class="modeLine" id="modeLine">Questions are hidden during the survey</div>
+                </div>
+                <div class="questionCounter" id="qCounter">Question 1 / 6</div>
+              </div>
+              <div class="frontText">
+                <h3>
+                  <span class="topicName" id="topicName">Free time</span>
+                  <span id="cardInstruction">You are going to take part in a telephone survey. You have to answer six questions. Give full answers to the questions.</span>
+                  <span class="hint">Remember that you have <b>40 seconds</b> to answer each question.</span>
+                </h3>
+              </div>
+              <div class="frontBottom">
+                <div class="speaker" aria-hidden="true">
+                  <svg viewBox="0 0 64 64"><path d="M7 26v12c0 2.2 1.8 4 4 4h10l15 13c2.6 2.3 6.6.4 6.6-3.1V12.1c0-3.5-4-5.4-6.6-3.1L21 22H11c-2.2 0-4 1.8-4 4z"/><path d="M48.5 22.5a3 3 0 0 0-4.2 4.2 7.5 7.5 0 0 1 0 10.6 3 3 0 0 0 4.2 4.2 13.5 13.5 0 0 0 0-19z"/><path d="M55.9 15.1a3 3 0 0 0-4.2 4.2 18 18 0 0 1 0 25.4 3 3 0 0 0 4.2 4.2 24 24 0 0 0 0-33.8z"/></svg>
+                </div>
+                <div class="timerBadge" id="timerBadge">40.0<span>s</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="face back">
+            <div class="backHead">
+              <div>
+                <h3 id="backTitle">Six questions</h3>
+                <p>Вопросы и примерные ответы для проверки после тренировки.</p>
+              </div>
+              <button class="pill" id="hideQuestionsBtn">Назад</button>
+            </div>
+            <div class="questionList" id="questionList"></div>
+            <div class="answerView" id="answerView">
+              <div class="answerViewTop">
+                <div class="answerViewTitle">
+                  <div class="smallLabel" id="answerLabel">Примерный ответ</div>
+                  <div class="answerQuestion" id="answerQuestion">Question</div>
+                </div>
+                <button class="pill" id="backToQuestionsBtn">Назад к вопросам</button>
+              </div>
+              <div class="bigAnswer" id="bigAnswer">Answer</div>
+              <div class="answerHint"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controlPanel">
+        <div class="qNav" id="qNav"></div>
+        <div class="controls">
+          <button class="pill primary" id="startBtn">Start survey</button>
+          <button class="pill" id="repeatBtn">Repeat question</button>
+          <button class="pill" id="nextBtn">Next</button>
+        </div>
+      </div>
+      <div class="status" id="statusText">Click Start survey. The question text is hidden.</div>
+    </section>
+  </main>
+</div>
+
+<div class="voicePanel" id="voicePanel">
+  <h3>Voice settings</h3>
+  <p>Choose an English UK voice if it is available on this computer.</p>
+  <select id="voiceSelect" class="voiceSelect"></select>
+  <div style="display:flex;gap:8px;margin-top:10px;justify-content:flex-end;flex-wrap:wrap">
+    <button class="pill" id="testVoiceBtn">Test voice</button>
+    <button class="pill dark" id="closeVoiceBtn">Close</button>
+  </div>
+</div>
+
+<div class="modal" id="methodModal">
+  <div class="modalBox">
+    <h3>Task 2: how to answer</h3>
+    <p>Answer the exact question you hear. Give a full sentence, not one word. Add a reason when the question asks “why”. Use the correct time: past, present, future or would.</p>
+    <ul>
+      <li>Good: “Yes, I do. I enjoy it because it helps me relax after school.”</li>
+      <li>Weak: “Yes.” / “I don’t know.” / a memorised topic that does not answer the question.</li>
+      <li>Each question is marked separately: 1 point or 0 points.</li>
+    </ul>
+    <div class="closeLine"><button class="pill dark" id="closeMethodBtn">Close</button></div>
+  </div>
+</div>
+
+<script>
+const topics = [
+  {
+    id:'free', label:'Free time and hobbies', short:'Free time', desc:'Teenagers’ free time and hobbies.', survey:'Free time and hobbies',
+    questions:[
+      ['What do you enjoy doing in your free time?','In my free time I enjoy reading adventure books and watching short videos in English. I also meet my friends at weekends because it helps me relax after school.'],
+      ['What hobbies are popular with Russian teenagers?','I think Russian teenagers are interested in sports, computer games, music and blogging. Many of my classmates also like drawing or learning to play a musical instrument.'],
+      ['Do your friends share your interests?','Yes, most of my friends share my interests. We often discuss films, play volleyball together and recommend good books to each other.'],
+      ['What new hobby would you like to try, and why?','I would like to try photography because I enjoy noticing small details around me. I think it would help me become more creative.'],
+      ['Do you prefer watching films at home or at the cinema, and why?','I prefer watching films at the cinema because the screen is bigger and the sound is much better. It also feels like a real event.'],
+      ['What kind of music do you like?','I like pop music and soundtracks from films. This music makes me feel energetic and helps me study or relax.']
+    ]
+  },
+  {
+    id:'school', label:'School life', short:'School', desc:'Subjects, exams, school clubs and everyday school life.', survey:'School life',
+    questions:[
+      ['How many lessons do you usually have a day?','I usually have six or seven lessons a day. It depends on the timetable, but the longest days are usually Monday and Thursday.'],
+      ['What is your favourite subject at school, and why?','My favourite subject is English because I can use it to communicate with people from other countries. I also enjoy watching videos and reading texts in English.'],
+      ['What school subject do you find the most difficult and why?','I find physics the most difficult because there are many formulas and problems. However, I try to practise more and ask my teacher for help.'],
+      ['How do you prepare for your English exam?','I do grammar exercises, practise listening tasks and answer speaking questions aloud. I also learn useful phrases for the exam.'],
+      ['What after-class activities can students do in your school?','Students can join sports clubs, take part in concerts and prepare school projects. Some students also attend English or computer clubs.'],
+      ['Do you like to take exams, why or why not?','No, I don’t really like exams because they are stressful. Still, I understand that exams show what I have learnt.']
+    ]
+  },
+  {
+    id:'internet', label:'Internet and gadgets', short:'Internet', desc:'Mobile phones, computers, online time and media.', survey:'Internet and gadgets',
+    questions:[
+      ['How many hours a day are you online?','I am usually online for two or three hours a day. I use the Internet for homework, messaging my friends and watching educational videos.'],
+      ['What do you use your mobile phone for?','I use my mobile phone for calls, messages, photos and learning English. It is also useful when I need to check my timetable or find information quickly.'],
+      ['Can you live without your mobile phone and why?','I think I can live without my phone for a short time, but it would be inconvenient. I need it to contact my parents and classmates.'],
+      ['What do you prefer: watching TV or browsing the Internet, and why?','I prefer browsing the Internet because I can choose exactly what I want to watch or read. It is faster and more useful for studying.'],
+      ['If you could use only one gadget, what would it be and why?','I would choose my smartphone because it has many functions. I can study, communicate, take photos and listen to music with it.'],
+      ['How do you get to know what is happening in the world?','I usually read news on the Internet and watch short reports. Sometimes my parents tell me about important events too.']
+    ]
+  },
+  {
+    id:'family', label:'Family and friends', short:'Family', desc:'Family meals, housework, friends and holidays.', survey:'Family and friends',
+    questions:[
+      ['Do you enjoy having family meals, and why?','Yes, I enjoy having family meals because we can talk and spend time together. It is a good way to share news after a busy day.'],
+      ['What do you usually do about the house?','I usually tidy my room, wash the dishes and sometimes help with shopping. I think every family member should help at home.'],
+      ['What kind of person is your best friend?','My best friend is kind, honest and funny. I can trust this person and we always support each other.'],
+      ['How do you spend time with your school friends?','We talk during breaks, do projects together and sometimes go for a walk after school. At weekends we may play sports or watch a film.'],
+      ['What is the best present you have ever received?','The best present I have ever received was a bicycle. I liked it because I could ride it with my friends in summer.'],
+      ['Who usually does the shopping in your family?','My parents usually do the shopping, but I often help them. Sometimes I buy bread, milk or fruit after school.']
+    ]
+  },
+  {
+    id:'career', label:'Future career', short:'Career', desc:'Jobs, career plans and English for work.', survey:'Future career',
+    questions:[
+      ['What career would you like to choose in the future?','I would like to become a designer because I enjoy creative tasks. I think this job is interesting and useful.'],
+      ['Do you think English will be necessary for your future career and why?','Yes, English will be necessary for my future career because many companies use it for communication. It will also help me read professional information online.'],
+      ['What job would you never agree to do, and why?','I would never agree to do a very dangerous job because I do not want to risk my health. I would prefer a job where I can develop my skills safely.'],
+      ['Would you like to get a summer job, and why?','Yes, I would like to get a summer job because I want to become more independent. It would also help me understand the value of money.'],
+      ['What do your parents advise you to be?','My parents advise me to choose a practical and interesting profession. They say that I should think about my abilities and future opportunities.'],
+      ['People of what professions need excellent computer skills, in your view?','Programmers, designers, engineers, teachers and doctors need good computer skills. Nowadays almost every profession uses technology.']
+    ]
+  },
+  {
+    id:'health', label:'Healthy lifestyle', short:'Health', desc:'Fitness, food, daily routine and health habits.', survey:'Healthy lifestyle',
+    questions:[
+      ['What do you do to stay healthy?','I try to sleep enough, eat healthy food and do sport regularly. I also spend time outdoors when the weather is good.'],
+      ['What sport do you do regularly?','I regularly play volleyball at school. It keeps me fit and helps me communicate with my classmates.'],
+      ['What food do you try to avoid?','I try to avoid too much fast food and sugary drinks. They are tasty, but they are not good for your health.'],
+      ['When do you get up in the morning?','I usually get up at seven o’clock in the morning. On Sundays I get up later because I do not have to go to school.'],
+      ['How can you entertain yourself when you are ill and have to stay indoors?','When I am ill, I can read books, watch films or listen to music. I can also do some quiet homework if I feel better.'],
+      ['Should people do sports, and why?','Yes, people should do sports because it makes them stronger and healthier. Sport also helps people reduce stress.']
+    ]
+  },
+  {
+    id:'travel', label:'Travelling and places', short:'Travel', desc:'Countries, places to visit and holidays.', survey:'Travelling and places',
+    questions:[
+      ['What country would you like to visit and why?','I would like to visit the United Kingdom because I am interested in its history and culture. I would also like to practise my English there.'],
+      ['Where would you like to go on holiday?','I would like to go to the seaside because I enjoy warm weather and swimming. A holiday near the sea is relaxing for me.'],
+      ['What is the best season for travelling in Russia and why?','I think summer is the best season for travelling in Russia because the weather is warm. It is easier to walk around cities and visit natural places.'],
+      ['What places are worth seeing in Russia?','In my opinion, Moscow, Saint Petersburg, Lake Baikal and the Golden Ring are worth seeing. These places are beautiful and important for Russian culture.'],
+      ['What tourist attractions would you recommend seeing in your country?','I would recommend seeing the Kremlin, the Hermitage and Lake Baikal. They show the history, art and natural beauty of Russia.'],
+      ['Have you ever been to the Bolshoi Theatre?','No, I have never been to the Bolshoi Theatre, but I would like to visit it one day. I know it is one of the most famous theatres in Russia.']
+    ]
+  },
+  {
+    id:'holidays', label:'Holidays and traditions', short:'Holidays', desc:'Family holidays, national holidays and celebrations.', survey:'Holidays and traditions',
+    questions:[
+      ['What is your favourite holiday and why?','My favourite holiday is New Year because it is bright and cheerful. My family decorates the house and we give each other presents.'],
+      ['How do you celebrate your favourite holiday?','We usually have a family dinner, watch a film and exchange presents. At midnight we congratulate each other.'],
+      ['What presents do you usually give to your mum?','I usually give my mum flowers, sweets or something handmade. I try to choose a present that will make her smile.'],
+      ['On what occasions do you have special family meals?','We have special family meals on birthdays, New Year and other important holidays. These meals help us feel close to each other.'],
+      ['How is Mother’s Day celebrated in Russia?','In Russia children usually give their mothers flowers, cards or small presents. Many people also say kind words and thank their mothers.'],
+      ['What other family holidays do you celebrate?','We celebrate birthdays, New Year and sometimes Easter. These holidays are a good reason to meet relatives.']
+    ]
+  },
+  {
+    id:'environment', label:'Environment and weather', short:'Environment', desc:'Weather, nature and environmental habits.', survey:'Environment and weather',
+    questions:[
+      ['What do you do when the weather is rainy?','When the weather is rainy, I usually stay at home and read or watch a film. If I need to go out, I take an umbrella.'],
+      ['Do you agree with the proverb about bad weather and bad clothes, and why?','Yes, I agree with this proverb because comfortable clothes can make any weather easier. For example, a warm jacket helps in cold weather.'],
+      ['What can teenagers do to protect the environment?','Teenagers can save water, recycle paper and plastic and avoid littering. They can also use public transport more often.'],
+      ['Why is it important to protect nature?','It is important to protect nature because people depend on clean air, water and food. If we damage nature, our life becomes worse too.'],
+      ['What is your favourite season and why?','My favourite season is spring because the weather becomes warmer and nature wakes up. I also like longer days and fresh air.'],
+      ['What weather do you dislike most?','I dislike very windy weather because it is uncomfortable to walk outside. It can also be difficult to use an umbrella.']
+    ]
+  },
+  {
+    id:'shopping', label:'Shopping and clothes', short:'Shopping', desc:'Shopping habits, clothes and personal choices.', survey:'Shopping and clothes',
+    questions:[
+      ['Who usually does the shopping in your family?','My parents usually do the shopping, but I often help them. Sometimes we go to the supermarket together at weekends.'],
+      ['What clothes do you wear to school?','I usually wear comfortable and neat clothes to school. If there is a school uniform, I wear it according to the rules.'],
+      ['Do you like shopping, and why?','I like shopping when I need something useful, for example clothes or stationery. But I do not like spending too much time in shops.'],
+      ['What are your favourite colours for clothes?','My favourite colours for clothes are blue, black and white. They are easy to combine and look neat.'],
+      ['Do you prefer shopping online or in real shops, and why?','I prefer real shops for clothes because I can try things on. For books or gadgets, online shopping is more convenient.'],
+      ['What do you usually buy with your pocket money?','I usually buy snacks, stationery or small presents for my friends. Sometimes I save money for something more expensive.']
+    ]
+  },
+  {
+    id:'books', label:'Books and films', short:'Books and films', desc:'Reading, films, cinema and stories.', survey:'Books and films',
+    questions:[
+      ['What kind of books do you like to read?','I like reading adventure books and detective stories. They are exciting and often have unexpected endings.'],
+      ['How do you choose a book to read?','I usually choose a book by its genre, cover and short description. Sometimes my friends or teachers recommend books to me.'],
+      ['Do you prefer e-books or paper books and why?','I prefer paper books because I like holding a real book in my hands. However, e-books are more convenient when I travel.'],
+      ['What kind of films do you like?','I like comedies, adventure films and science fiction. These films are entertaining and help me relax.'],
+      ['Would you like to write a book, and why or why not?','I would like to write a short book one day because I enjoy inventing stories. It would be interesting to create my own characters.'],
+      ['What qualities are necessary for a good writer?','A good writer should be creative, patient and observant. It is also important to understand people and use language well.']
+    ]
+  },
+  {
+    id:'culture', label:'Museums and culture', short:'Culture', desc:'Museums, music, art and cultural interests.', survey:'Museums and culture',
+    questions:[
+      ['Do you find visiting museums interesting and why?','Yes, I find visiting museums interesting because I can learn about history, art and science. Museums make information more visual and memorable.'],
+      ['What museum would you like to set up, if any?','I would like to set up a museum of modern technology. Visitors could see old gadgets and compare them with new ones.'],
+      ['Do you think it is necessary to have music lessons at school, why?','Yes, I think music lessons are necessary because they develop creativity. They also help students understand culture better.'],
+      ['What musical instrument would you like to play?','I would like to play the guitar because it sounds beautiful and can be used in many songs. It would be fun to play for my friends.'],
+      ['What do you collect or what would you like to collect?','I do not collect anything now, but I would like to collect postcards from different cities. They can remind me of interesting places.'],
+      ['Why do people collect things?','People collect things because it is interesting and personal. Collections can show a person’s memories, hobbies and tastes.']
+    ]
+  }
+];
+
+const conciseModelAnswers = {
+  "free": [
+    "I enjoy drawing, watching films and chatting with my friends.",
+    "Russian teenagers often like music, computer games, videos and social media.",
+    "Yes, some of my friends share my interests, especially films and music.",
+    "I would like to try photography because it looks creative.",
+    "I prefer watching films at home because it is more comfortable.",
+    "I like pop music because it helps me relax."
+  ],
+  "school": [
+    "I usually have six or seven lessons a day.",
+    "My favourite subject is literature because I like stories and discussions.",
+    "I find physics difficult because formulas are hard for me.",
+    "I prepare by doing practice tests and repeating useful phrases.",
+    "Students can join clubs, take part in concerts and do projects.",
+    "No, I do not like exams because they make me nervous."
+  ],
+  "internet": [
+    "I am online for about two hours a day. I use it for homework and chatting.",
+    "I use my phone for messages, photos, music and school tasks.",
+    "I can live without it for one day, but it would be inconvenient.",
+    "I prefer the Internet because I can choose what I need quickly.",
+    "I would choose my smartphone because it is the most useful gadget.",
+    "I usually read news online or hear it from my parents."
+  ],
+  "family": [
+    "Yes, I enjoy family meals because we can talk together.",
+    "I tidy my room and sometimes wash the dishes.",
+    "My best friend is kind, funny and easy to talk to.",
+    "We talk at school and sometimes go for a walk after classes.",
+    "The best present I have received was wireless headphones. I use them every day.",
+    "My parents usually do the shopping, but I help them sometimes."
+  ],
+  "career": [
+    "I would like to become a designer because I enjoy creative work.",
+    "I think English may be useful, but it is not my main interest.",
+    "I would never choose a dangerous job because I do not want to risk my health.",
+    "Yes, I would like a summer job because I want my own money.",
+    "My parents advise me to choose a practical and interesting job.",
+    "Programmers, designers, engineers and office workers need computer skills."
+  ],
+  "health": [
+    "I try to sleep enough, eat normal food and walk more.",
+    "I do not do sport seriously, but I have PE lessons at school.",
+    "I try to avoid too much fast food and sweet drinks.",
+    "I usually get up at seven o’clock on school days.",
+    "When I am ill, I watch films, read or listen to music.",
+    "Yes, people should move more because it is good for health."
+  ],
+  "travel": [
+    "I would like to visit Italy because it looks beautiful and interesting.",
+    "I would like to go to the seaside because I like warm weather.",
+    "Summer is the best season because the weather is warm.",
+    "Moscow, Saint Petersburg and Lake Baikal are worth seeing.",
+    "I would recommend the Kremlin, the Hermitage and Lake Baikal.",
+    "No, I have never been there, but I would like to visit it."
+  ],
+  "holidays": [
+    "My favourite holiday is New Year because it feels magical.",
+    "We decorate the tree, have dinner and give presents.",
+    "I usually give my mum flowers, sweets or something handmade.",
+    "We have special family meals on birthdays and New Year.",
+    "Children usually give their mothers flowers and cards.",
+    "We celebrate birthdays, New Year and sometimes Easter."
+  ],
+  "environment": [
+    "When it is rainy, I stay at home or take an umbrella.",
+    "Yes, I agree because good clothes make bad weather easier.",
+    "Teenagers can recycle, save water and not drop litter.",
+    "Nature is important because people need clean air and water.",
+    "My favourite season is spring because the weather becomes warmer.",
+    "I dislike very windy weather because it is uncomfortable."
+  ],
+  "shopping": [
+    "My parents usually do the shopping, and I help them sometimes.",
+    "I usually wear my school uniform or simple neat clothes.",
+    "I like shopping when I need something, but not for hours.",
+    "My favourite colours are black, blue and white.",
+    "I prefer real shops for clothes because I can try them on.",
+    "I usually buy snacks, stationery or small gifts."
+  ],
+  "books": [
+    "I like detective stories and books about teenagers.",
+    "I choose a book by its description and my friends’ advice.",
+    "I prefer paper books because they are more pleasant to read.",
+    "I like comedies and adventure films because they are entertaining.",
+    "Maybe yes, because I sometimes invent stories in my head.",
+    "A good writer should be creative, patient and observant."
+  ],
+  "culture": [
+    "Yes, museums can be interesting if the exhibition is modern.",
+    "I would set up a museum of fashion and modern design.",
+    "Yes, music lessons are useful because they develop creativity.",
+    "I would like to play the guitar because it sounds beautiful.",
+    "I would like to collect postcards from different cities.",
+    "People collect things because they keep memories and interests."
+  ]
+};
+
+topics.forEach(topic => {
+  if (conciseModelAnswers[topic.id]) {
+    topic.questions = topic.questions.map((pair, index) => [pair[0], conciseModelAnswers[topic.id][index] || pair[1]]);
+  }
+});
+
+
+
+let topicIndex = 0;
+let qIndex = 0;
+let running = false;
+let answering = false;
+let timer = null;
+let secondsLeft = 40;
+let voices = [];
+let selectedVoice = null;
+let speakToken = 0;
+
+const els = {
+  topicList: document.getElementById('topicList'),
+  topicSub: document.getElementById('topicSub'),
+  topicName: document.getElementById('topicName'),
+  qCounter: document.getElementById('qCounter'),
+  modeLine: document.getElementById('modeLine'),
+  timerFill: document.getElementById('timerFill'),
+  timerBadge: document.getElementById('timerBadge'),
+  examCard: document.getElementById('examCard'),
+  qNav: document.getElementById('qNav'),
+  questionList: document.getElementById('questionList'),
+  answerView: document.getElementById('answerView'),
+  answerLabel: document.getElementById('answerLabel'),
+  answerQuestion: document.getElementById('answerQuestion'),
+  bigAnswer: document.getElementById('bigAnswer'),
+  backTitle: document.getElementById('backTitle'),
+  statusText: document.getElementById('statusText'),
+  voicePanel: document.getElementById('voicePanel'),
+  voiceSelect: document.getElementById('voiceSelect'),
+  methodModal: document.getElementById('methodModal')
+};
+
+function current(){ return topics[topicIndex]; }
+function qa(i=qIndex){ return current().questions[i]; }
+
+function renderTopics(){
+  els.topicList.innerHTML = '';
+  topics.forEach((t,i)=>{
+    const btn = document.createElement('button');
+    btn.className = 'topicBtn' + (i===topicIndex?' active':'');
+    btn.innerHTML = `<small>${String(i+1).padStart(2,'0')}</small>${t.short}`;
+    btn.addEventListener('click',()=>selectTopic(i));
+    els.topicList.appendChild(btn);
+  });
+}
+
+function renderNav(){
+  els.qNav.innerHTML = '';
+  for(let i=0;i<6;i++){
+    const b = document.createElement('button');
+    b.className = 'numBtn' + (i===qIndex?' active':'');
+    b.textContent = i+1;
+    b.addEventListener('click',()=>selectQuestion(i));
+    els.qNav.appendChild(b);
+  }
+}
+
+function renderQuestionList(){
+  els.backTitle.textContent = current().label + ': 6 questions';
+  els.questionList.innerHTML = '';
+  current().questions.forEach((item,i)=>{
+    const row = document.createElement('div');
+    row.className = 'qRow';
+    row.innerHTML = `<div class="qNum">${i+1}</div><div class="qText">${item[0]}</div><button class="answerBtn" type="button">Примерный ответ</button><div class="answerBox">${item[1]}</div>`;
+    row.querySelector('.answerBtn').addEventListener('click',(ev)=>{
+      ev.stopPropagation();
+      showFullAnswer(i);
+    });
+    els.questionList.appendChild(row);
+  });
+}
+
+function hideFullAnswer(){
+  document.querySelector('.back')?.classList.remove('answerMode');
+}
+
+function showFullAnswer(i){
+  const item = current().questions[i];
+  els.answerLabel.textContent = 'Примерный ответ ' + (i+1) + ' / 6';
+  els.answerQuestion.textContent = item[0];
+  els.bigAnswer.textContent = item[1];
+  els.bigAnswer.className = 'bigAnswer';
+  if(item[1].length > 105) els.bigAnswer.classList.add('xlong');
+  else if(item[1].length > 75) els.bigAnswer.classList.add('long');
+  document.querySelector('.back')?.classList.add('answerMode');
+}
+
+function render(){
+  const t = current();
+  els.topicName.textContent = (topicIndex+1) + '. ' + t.short;
+  els.topicSub.textContent = t.label + ' — telephone survey';
+  els.qCounter.textContent = 'Question ' + (qIndex+1) + ' / 6';
+  els.modeLine.textContent = answering ? 'Answer now' : (running ? 'Listen carefully' : 'Questions are hidden');
+  renderTopics();
+  renderNav();
+  renderQuestionList();
+  updateTimer();
+}
+
+function updateTimer(){
+  els.timerBadge.innerHTML = secondsLeft.toFixed(1) + '<span>s</span>';
+  els.timerFill.style.width = Math.max(0, secondsLeft/40*100) + '%';
+}
+
+function selectTopic(i){
+  stopAll();
+  topicIndex = i;
+  qIndex = 0;
+  secondsLeft = 40;
+  els.examCard.classList.remove('flipped');
+  hideFullAnswer();
+  document.getElementById('reviewBtn').textContent = 'Показать 6 вопросов';
+  els.statusText.textContent = 'Start survey: listen and answer. Questions are hidden.';
+  render();
+}
+
+function selectQuestion(i){
+  stopAll();
+  qIndex = i;
+  secondsLeft = 40;
+  els.examCard.classList.remove('flipped');
+  hideFullAnswer();
+  document.getElementById('reviewBtn').textContent = 'Показать 6 вопросов';
+  els.statusText.textContent = 'Question ' + (i+1) + '. Press Repeat question or Start survey.';
+  render();
+}
+
+function stopAll(){
+  clearInterval(timer);
+  timer = null;
+  running = false;
+  answering = false;
+  speakToken++;
+  if('speechSynthesis' in window) speechSynthesis.cancel();
+}
+
+function resetTopic(){
+  stopAll();
+  qIndex = 0;
+  secondsLeft = 40;
+  els.examCard.classList.remove('flipped');
+  hideFullAnswer();
+  document.getElementById('reviewBtn').textContent = 'Показать 6 вопросов';
+  els.statusText.textContent = 'Reset complete. Start again.';
+  render();
+}
+
+function startSurvey(){
+  stopAll();
+  running = true;
+  qIndex = 0;
+  secondsLeft = 40;
+  els.examCard.classList.remove('flipped');
+  hideFullAnswer();
+  document.getElementById('reviewBtn').textContent = 'Показать 6 вопросов';
+  render();
+  speakQuestion(true);
+}
+
+function repeatQuestion(){
+  clearInterval(timer);
+  timer = null;
+  answering = false;
+  secondsLeft = 40;
+  running = true;
+  els.examCard.classList.remove('flipped');
+  hideFullAnswer();
+  document.getElementById('reviewBtn').textContent = 'Показать 6 вопросов';
+  render();
+  speakQuestion(false);
+}
+
+function speakQuestion(auto=true){
+  if(!('speechSynthesis' in window)){
+    els.statusText.textContent = 'Speech is not available in this browser.';
+    startAnswerTimer(auto);
+    return;
+  }
+  speechSynthesis.cancel();
+  const token = ++speakToken;
+  answering = false;
+  els.modeLine.textContent = 'Listen carefully';
+  els.statusText.textContent = 'Listen to question ' + (qIndex+1) + '. The text is hidden.';
+  const utter = new SpeechSynthesisUtterance(qa()[0]);
+  utter.lang = 'en-GB';
+  utter.rate = 0.88;
+  utter.pitch = 1;
+  if(selectedVoice) utter.voice = selectedVoice;
+  let done = false;
+  const finish = () => {
+    if(done || token !== speakToken) return;
+    done = true;
+    startAnswerTimer(auto);
+  };
+  utter.onend = finish;
+  utter.onerror = finish;
+  speechSynthesis.speak(utter);
+  setTimeout(finish, Math.max(3200, qa()[0].length * 80));
+}
+
+function startAnswerTimer(auto=true){
+  clearInterval(timer);
+  answering = true;
+  secondsLeft = 40;
+  render();
+  els.statusText.textContent = 'Answer now. The next question starts automatically after 40 seconds.';
+  const started = Date.now();
+  timer = setInterval(()=>{
+    const elapsed = (Date.now() - started) / 1000;
+    secondsLeft = Math.max(0, 40 - elapsed);
+    updateTimer();
+    if(secondsLeft <= 0){
+      clearInterval(timer);
+      timer = null;
+      answering = false;
+      if(auto) nextAuto();
+    }
+  }, 100);
+}
+
+function nextAuto(){
+  if(qIndex < 5){
+    qIndex++;
+    secondsLeft = 40;
+    render();
+    setTimeout(()=>speakQuestion(true), 450);
+  } else {
+    running = false;
+    answering = false;
+    secondsLeft = 0;
+    render();
+    els.statusText.textContent = 'Survey complete. Click the card to review questions and model answers.';
+  }
+}
+
+function nextManual(){
+  clearInterval(timer);
+  timer = null;
+  if(qIndex < 5){
+    qIndex++;
+    secondsLeft = 40;
+    running = true;
+    answering = false;
+    els.examCard.classList.remove('flipped');
+    document.getElementById('reviewBtn').textContent = 'Показать 6 вопросов';
+    render();
+    speakQuestion(true);
+  } else {
+    stopAll();
+    secondsLeft = 0;
+    render();
+    els.statusText.textContent = 'Survey complete.';
+  }
+}
+
+function toggleReview(force){
+  if(running || answering) return;
+  const show = typeof force === 'boolean' ? force : !els.examCard.classList.contains('flipped');
+  els.examCard.classList.toggle('flipped', show);
+  if(!show) hideFullAnswer();
+  document.getElementById('reviewBtn').textContent = show ? 'Скрыть вопросы' : 'Показать 6 вопросов';
+}
+
+function loadVoices(){
+  if(!('speechSynthesis' in window)) return;
+  voices = speechSynthesis.getVoices();
+  const preferred = voices.find(v=>/en-GB/i.test(v.lang) && /(Sonia|Ryan|George|Libby|Daniel|Serena|Google UK English)/i.test(v.name))
+    || voices.find(v=>/en-GB/i.test(v.lang))
+    || voices.find(v=>/^en/i.test(v.lang));
+  if(preferred) selectedVoice = preferred;
+  els.voiceSelect.innerHTML = '';
+  voices.filter(v=>/^en/i.test(v.lang)).forEach((v)=>{
+    const opt = document.createElement('option');
+    opt.value = voices.indexOf(v);
+    opt.textContent = v.name + ' — ' + v.lang;
+    opt.selected = selectedVoice && v.name === selectedVoice.name && v.lang === selectedVoice.lang;
+    els.voiceSelect.appendChild(opt);
+  });
+}
+
+function testVoice(){
+  if(!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance('This is question one. Give a full answer to the question.');
+  u.lang = 'en-GB';
+  u.rate = 0.88;
+  if(selectedVoice) u.voice = selectedVoice;
+  speechSynthesis.speak(u);
+}
+
+document.getElementById('startBtn').addEventListener('click', startSurvey);
+document.getElementById('repeatBtn').addEventListener('click', repeatQuestion);
+document.getElementById('nextBtn').addEventListener('click', nextManual);
+document.getElementById('resetBtn').addEventListener('click', resetTopic);
+document.getElementById('reviewBtn').addEventListener('click', ()=>toggleReview());
+document.getElementById('hideQuestionsBtn').addEventListener('click', (e)=>{e.stopPropagation(); toggleReview(false);});
+document.getElementById('backToQuestionsBtn').addEventListener('click', (e)=>{e.stopPropagation(); hideFullAnswer();});
+els.answerView.addEventListener('click', (e)=>{
+  if(e.target.closest('button')) return;
+  e.stopPropagation();
+  hideFullAnswer();
+});
+els.examCard.addEventListener('click', (e)=>{
+  if(e.target.closest('button')) return;
+  if(e.target.closest('#answerView')) return;
+  toggleReview();
+});
+document.getElementById('fullscreenBtn').addEventListener('click', ()=>{
+  if(!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+  else document.exitFullscreen?.();
+});
+document.getElementById('voiceBtn').addEventListener('click', ()=>{els.voicePanel.classList.toggle('open'); loadVoices();});
+document.getElementById('closeVoiceBtn').addEventListener('click', ()=>els.voicePanel.classList.remove('open'));
+document.getElementById('testVoiceBtn').addEventListener('click', testVoice);
+els.voiceSelect.addEventListener('change', ()=>{selectedVoice = voices[Number(els.voiceSelect.value)];});
+document.getElementById('methodBtn').addEventListener('click', ()=>els.methodModal.classList.add('open'));
+document.getElementById('closeMethodBtn').addEventListener('click', ()=>els.methodModal.classList.remove('open'));
+els.methodModal.addEventListener('click', e=>{if(e.target===els.methodModal) els.methodModal.classList.remove('open');});
+
+if('speechSynthesis' in window){
+  loadVoices();
+  speechSynthesis.onvoiceschanged = loadVoices;
+}
+render();
+</script>
+</body>
+</html>
